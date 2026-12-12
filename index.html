@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>口音打字与实时纠错</title>
+<meta name="description" content="浙江、湖南、四川、广东四种口音模式：本地口音打字规则与实时纠错的 3D 交互演示">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body class="mode-none">
+<header class="nav">
+  <a class="brand" href="#hero">口音打字</a>
+  <nav><a href="#try">对比纠错</a><a href="#how">怎么做到的</a></nav>
+</header>
+
+<section id="hero" class="hero">
+  <div class="bg bg-zj" aria-hidden="true"></div>
+  <div class="bg bg-hn" aria-hidden="true"></div>
+  <div class="bg bg-px" aria-hidden="true"></div>
+  <canvas id="scene" aria-label="可拖动旋转的 3D 场景：四座小岛，分别是浙江水乡、湖南山岳、四川盆地、广东港口的抽象意象"></canvas>
+  <div class="hero-text">
+    <p class="eyebrow">口音打字 · 实时纠错 · 本地规则演示</p>
+    <h1>口音也能打对字</h1>
+    <p class="lead">敲出带口音的拼音，候选里照样有你要的那个词。</p>
+    <div class="mode-buttons" role="group" aria-label="选择口音模式">
+      <button type="button" data-mode="zhejiang" class="mode-btn">浙江人模式<small>前后鼻音不分</small></button>
+      <button type="button" data-mode="hunan" class="mode-btn">湖南人模式<small>h/f、n/l、平翘舌</small></button>
+      <button type="button" data-mode="sichuan" class="mode-btn">四川人模式<small>n/l、平翘舌、en/eng</small></button>
+      <button type="button" data-mode="guangdong" class="mode-btn">广东人模式<small>平翘舌、n/l、鼻音</small></button>
+    </div>
+    <p class="hint"><span class="hint-desktop">拖动旋转场景，点一下岛屿也能切换口音模式</span><span class="hint-mobile">左右滑动旋转场景，点一下岛屿切换口音模式</span></p>
+  </div>
+  <span class="ai-tag">背景图为 AI 概念图</span>
+  <a class="down" href="#try" aria-label="往下看对比纠错">↓</a>
+</section>
+
+<section id="try" class="section">
+  <h2>实时输入对比纠错</h2>
+  <p class="sub">输入拼音，音节之间用空格分开。左边是普通模式（没开纠错，只按原样匹配），右边是当前口音模式（纠错后）。也可以点下面的示例。</p>
+  <div class="seg" id="seg" role="group" aria-label="口音模式">
+    <button type="button" data-mode="none">关闭口音</button>
+    <button type="button" data-mode="zhejiang">浙江人模式</button>
+    <button type="button" data-mode="hunan">湖南人模式</button>
+    <button type="button" data-mode="sichuan">四川人模式</button>
+    <button type="button" data-mode="guangdong">广东人模式</button>
+  </div>
+  <input id="pinyin" class="pinyin" type="text" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如 niu lai" aria-label="输入拼音">
+  <div class="examples" id="examples" aria-label="示例"></div>
+  <div id="mode-desc" class="mode-desc"></div>
+  <div id="triggered" class="triggered" aria-live="polite"></div>
+  <div class="compare">
+    <article class="cmp cmp-normal" id="cmp-normal" aria-label="普通模式结果"></article>
+    <article class="cmp cmp-accent" id="cmp-accent" aria-label="口音模式结果"></article>
+  </div>
+  <h3>音节变体</h3>
+  <div id="variants" class="variants"></div>
+  <p id="cand-note" class="note"></p>
+</section>
+
+<section id="sent" class="section">
+  <h2>语音识别后的句子纠错</h2>
+  <p class="sub">下面是 dialect-system 里 correct.py 预先算好的结果，不是现场计算。句子级纠错目前只有浙江、湖南两个模式，四川、广东还没有。</p>
+  <div class="sentences" id="sentences"></div>
+</section>
+
+<section id="how" class="section alt">
+  <h2>怎么做到的</h2>
+  <div class="cards" id="facts"></div>
+  <div class="rules" id="rule-cards"></div>
+  <p class="note" id="sources"></p>
+</section>
+
+<footer>
+  <p>页面上的 3D 场景和背景图是示意：背景图为 AI 生成的概念图，不是真实地图，也不是键盘的真实界面。</p>
+  <p>3D 引擎 three.js（MIT），本地随页面提供，不连外网。</p>
+</footer>
+<noscript><p style="padding:1rem">需要启用 JavaScript 才能使用对比纠错和 3D 场景。</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
